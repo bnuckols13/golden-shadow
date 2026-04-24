@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Shadow ∴ Reclaiming the Light You Refused</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --parchment: #F5ECD9;
+            --aged-paper: #E8D9B8;
+            --dark-ink: #1C1917;
+            --sepia: #6B5A7E;
+            --deep-bronze: #8B4A5C;
+            --shadow-black: #1C1B3A;
+            --gold-leaf: #E8C882;
+            --antique-gold: #B8860B;
+            --crimson: #B84A39;
+            --forest-green: #2C5F4F;
+            --midnight-blue: #1E1B3A;
+            --burnt-umber: #A05A4E;
+            --rose-flesh: #E8A598;
+        }
+
+        body {
+            font-family: 'EB Garamond', Georgia, serif;
+            background: #1C1B3A;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(232, 200, 130, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(232, 165, 152, 0.04) 0%, transparent 50%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="5" /></filter><rect width="200" height="200" filter="url(%23noise)" opacity="0.04"/></svg>');
+            min-height: 100vh;
+            color: var(--dark-ink);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .archetypal-symbol {
+            position: fixed;
+            opacity: 0.06;
+            animation: mysticalFloat 40s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 180px;
+            color: var(--gold-leaf);
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 40px rgba(232, 200, 130, 0.25);
+        }
+        .symbol-sun { top: 8%; right: 12%; animation-delay: 0s; }
+        .symbol-star { bottom: 12%; left: 8%; animation-delay: -15s; }
+        .symbol-center {
+            top: 48%; left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.03;
+            font-size: 500px;
+            animation-delay: -25s;
+        }
+        @keyframes mysticalFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.06; }
+            25% { transform: translate(15px, -15px) rotate(45deg); opacity: 0.09; }
+            50% { transform: translate(-15px, 8px) rotate(90deg); opacity: 0.04; }
+            75% { transform: translate(8px, 15px) rotate(135deg); opacity: 0.08; }
+        }
+
+        .corner-illumination {
+            position: fixed;
+            width: 120px; height: 120px;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 80px;
+            color: var(--gold-leaf);
+            font-family: 'Cinzel', serif;
+        }
+        .corner-illumination.top-left { top: 30px; left: 30px; }
+        .corner-illumination.top-right { top: 30px; right: 30px; }
+        .corner-illumination.bottom-left { bottom: 30px; left: 30px; }
+        .corner-illumination.bottom-right { bottom: 30px; right: 30px; }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page { display: none; animation: manuscript-reveal 0.9s ease; }
+        .page.active { display: block; }
+
+        @keyframes manuscript-reveal {
+            from { opacity: 0; transform: translateY(40px) scale(0.97); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        .crisis-banner {
+            background: var(--parchment);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            border: 2px solid var(--crimson);
+            border-left: 4px solid var(--crimson);
+            border-right: 4px solid var(--crimson);
+            box-shadow: inset 0 0 20px rgba(184, 74, 57, 0.05), 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        .crisis-banner p {
+            color: var(--dark-ink);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .crisis-banner strong { color: var(--crimson); font-family: 'Cinzel', serif; }
+
+        .header { text-align: center; margin-bottom: 4rem; animation: illuminate 1s ease; position: relative; }
+        @keyframes illuminate {
+            from { opacity: 0; transform: translateY(-40px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        .header::before {
+            content: '☉';
+            display: block;
+            font-size: 3rem;
+            color: var(--gold-leaf);
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 20px rgba(232, 200, 130, 0.55);
+        }
+        .header::after {
+            content: '';
+            display: block;
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold-leaf), transparent);
+            margin: 2rem auto 0;
+        }
+        h1 {
+            font-size: 3.5rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            color: var(--parchment);
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(232, 200, 130, 0.4);
+            background: linear-gradient(135deg, var(--gold-leaf) 0%, var(--rose-flesh) 55%, var(--antique-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            color: var(--parchment);
+            font-size: 1.3rem;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        .byline {
+            color: var(--rose-flesh);
+            font-size: 1rem;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            padding: 1rem 2rem;
+            background: var(--aged-paper);
+            border: 2px solid var(--deep-bronze);
+            color: var(--dark-ink);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+        .nav-pill::before {
+            content: '∴';
+            margin-right: 0.5rem;
+            color: var(--deep-bronze);
+        }
+        .nav-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            background: var(--parchment);
+        }
+        .nav-pill.active {
+            background: linear-gradient(135deg, var(--deep-bronze) 0%, var(--burnt-umber) 100%);
+            color: var(--parchment);
+            border-color: var(--gold-leaf);
+            box-shadow: 0 6px 20px rgba(232, 200, 130, 0.4), inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+        }
+        .nav-pill.active::before { color: var(--gold-leaf); }
+
+        .card {
+            background: var(--parchment);
+            padding: 3rem;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5), inset 0 0 50px rgba(139, 74, 92, 0.05);
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--deep-bronze);
+            border-top: 6px solid var(--gold-leaf);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(to right,
+                var(--gold-leaf) 0%,
+                var(--rose-flesh) 50%,
+                var(--gold-leaf) 100%
+            );
+        }
+        .card::after {
+            content: '✤';
+            position: absolute;
+            top: 15px; right: 15px;
+            font-size: 2rem;
+            color: var(--gold-leaf);
+            opacity: 0.3;
+            font-family: 'Cinzel', serif;
+        }
+        .card h2 {
+            color: var(--dark-ink);
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--gold-leaf);
+            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .icon {
+            width: 55px; height: 55px;
+            background: linear-gradient(135deg, var(--deep-bronze) 0%, var(--shadow-black) 100%);
+            border: 2px solid var(--gold-leaf);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-leaf);
+            font-size: 1.8rem;
+            box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.4);
+            font-family: 'Cinzel', serif;
+        }
+
+        .quote-box {
+            background: var(--aged-paper);
+            border-left: 6px solid var(--deep-bronze);
+            border-right: 6px solid var(--deep-bronze);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: var(--dark-ink);
+            line-height: 1.9;
+            font-size: 1.1rem;
+            box-shadow: inset 0 0 20px rgba(139, 74, 92, 0.08), 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        .quote-box::before, .quote-box::after {
+            content: '"';
+            position: absolute;
+            font-size: 4rem;
+            color: var(--gold-leaf);
+            opacity: 0.3;
+            font-family: 'Cinzel', serif;
+        }
+        .quote-box::before { top: -10px; left: 10px; }
+        .quote-box::after { content: '"'; bottom: -30px; right: 10px; }
+        .quote-box .author {
+            text-align: right;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            color: var(--sepia);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .quote-box .author::before { content: '— '; }
+
+        .teaching-section {
+            margin: 2.5rem 0;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            border: 3px solid;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.05), 0 6px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+            background: linear-gradient(135deg, rgba(232, 200, 130, 0.12) 0%, rgba(232, 200, 130, 0.03) 100%);
+            border-color: var(--gold-leaf);
+            border-right-width: 6px;
+        }
+        .teaching-section::before {
+            content: '☉';
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 3rem;
+            color: var(--gold-leaf);
+            opacity: 0.15;
+            font-family: 'Cinzel', serif;
+        }
+        .teaching-section.rose {
+            background: linear-gradient(135deg, rgba(232, 165, 152, 0.15) 0%, rgba(232, 165, 152, 0.04) 100%);
+            border-color: var(--rose-flesh);
+        }
+        .teaching-section.rose::before {
+            content: '✦';
+            color: var(--rose-flesh);
+        }
+        .teaching-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--deep-bronze);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .teaching-section h4 {
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--deep-bronze);
+        }
+        .teaching-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .teaching-section li {
+            padding: 0.75rem 0;
+            color: var(--dark-ink);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        .teaching-section li::before {
+            content: "⟡ ";
+            color: var(--deep-bronze);
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+        .station-card {
+            background: var(--aged-paper);
+            padding: 2.5rem;
+            border: 3px solid var(--deep-bronze);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        .station-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--gold-leaf);
+        }
+        .station-card.completed {
+            border-color: var(--gold-leaf);
+            border-width: 4px;
+            background: linear-gradient(135deg, rgba(232, 200, 130, 0.12) 0%, var(--aged-paper) 100%);
+        }
+        .station-card h3 {
+            color: var(--deep-bronze);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .station-card .tagline {
+            color: var(--sepia);
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .station-number {
+            position: absolute;
+            top: -15px; right: -15px;
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--deep-bronze) 0%, var(--shadow-black) 100%);
+            border: 3px solid var(--gold-leaf);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-leaf);
+            font-weight: bold;
+            font-size: 1.2rem;
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        .station-details {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--deep-bronze);
+            animation: unfold 0.5s ease;
+        }
+        .station-details.show { display: block; }
+        @keyframes unfold {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 3000px; }
+        }
+
+        .prompt {
+            margin: 1.25rem 0;
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.45);
+            border-left: 4px solid var(--gold-leaf);
+            box-shadow: inset 0 0 12px rgba(139, 74, 92, 0.06), 0 3px 6px rgba(0, 0, 0, 0.12);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: var(--dark-ink);
+        }
+        .prompt .num {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--deep-bronze);
+            margin-right: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .pass-callout {
+            margin: 1.5rem 0;
+            padding: 1rem 1.25rem;
+            background: rgba(232, 165, 152, 0.12);
+            border-left: 3px solid var(--rose-flesh);
+            font-style: italic;
+            color: var(--dark-ink);
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+        .pass-callout strong {
+            font-family: 'Cinzel', serif;
+            color: var(--deep-bronze);
+            font-style: normal;
+            letter-spacing: 1px;
+            margin-right: 0.5rem;
+        }
+        .pass-callout::before { content: '✦ '; color: var(--rose-flesh); }
+
+        .input-group { margin: 2rem 0; }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--dark-ink);
+            font-weight: 600;
+            font-size: 1.05rem;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.5px;
+        }
+        .input-group textarea {
+            width: 100%;
+            padding: 1.25rem;
+            border: 3px solid var(--deep-bronze);
+            font-size: 1.05rem;
+            font-family: 'EB Garamond', Georgia, serif;
+            resize: vertical;
+            min-height: 140px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            color: var(--dark-ink);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-leaf);
+            box-shadow: 0 0 0 3px rgba(232, 200, 130, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--deep-bronze) 0%, var(--shadow-black) 100%);
+            color: var(--parchment);
+            border: 2px solid var(--gold-leaf);
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+            margin: 0.5rem;
+            text-transform: uppercase;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, var(--gold-leaf) 0%, var(--antique-gold) 100%);
+            color: var(--shadow-black);
+        }
+        .btn-golden {
+            background: linear-gradient(135deg, var(--gold-leaf) 0%, var(--antique-gold) 100%);
+            color: var(--shadow-black);
+            border-color: var(--deep-bronze);
+        }
+        .btn-golden:hover {
+            background: linear-gradient(135deg, var(--antique-gold) 0%, var(--gold-leaf) 100%);
+        }
+        .btn-secondary {
+            background: var(--parchment);
+            color: var(--deep-bronze);
+            border: 2px solid var(--deep-bronze);
+        }
+        .btn-secondary:hover {
+            background: var(--aged-paper);
+            border-color: var(--gold-leaf);
+        }
+
+        .progress-container {
+            background: var(--aged-paper);
+            padding: 2rem;
+            border: 3px double var(--deep-bronze);
+            margin: 3rem 0;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        .progress-container h3 {
+            color: var(--dark-ink);
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .progress-bar {
+            height: 16px;
+            background: rgba(139, 74, 92, 0.2);
+            border: 2px solid var(--deep-bronze);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--rose-flesh) 0%, var(--deep-bronze) 50%, var(--gold-leaf) 100%);
+            transition: width 0.6s ease;
+            box-shadow: 0 0 10px rgba(232, 200, 130, 0.5);
+        }
+        .progress-text {
+            color: var(--dark-ink);
+            font-size: 1rem;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .reflection-summary {
+            background: var(--parchment);
+            padding: 3rem;
+            border: 4px solid var(--deep-bronze);
+            border-top: 6px solid var(--gold-leaf);
+            margin-top: 3rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+        .reflection-summary.show { display: block; animation: manuscript-reveal 0.8s ease; }
+        .summary-item {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.45);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--deep-bronze);
+            box-shadow: inset 0 0 15px rgba(139, 74, 92, 0.06), 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        .summary-item h4 {
+            color: var(--deep-bronze);
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .summary-item p {
+            color: var(--dark-ink);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .meditation-box {
+            background: linear-gradient(135deg, rgba(44, 95, 79, 0.10) 0%, rgba(232, 200, 130, 0.05) 100%);
+            padding: 2.5rem;
+            border: 3px solid var(--forest-green);
+            margin: 2.5rem 0;
+            box-shadow: inset 0 0 25px rgba(44, 95, 79, 0.08), 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        .meditation-box h3 {
+            color: var(--forest-green);
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+        .meditation-box p {
+            color: var(--dark-ink);
+            line-height: 1.9;
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .info-tip {
+            display: inline-block;
+            background: rgba(232, 200, 130, 0.15);
+            padding: 0.75rem 1.25rem;
+            border: 2px solid var(--gold-leaf);
+            font-size: 0.95rem;
+            color: var(--dark-ink);
+            margin: 0.75rem 0;
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        .info-tip::before { content: '※ '; color: var(--gold-leaf); }
+
+        .checkmark {
+            color: var(--gold-leaf);
+            font-size: 1.4rem;
+            margin-left: 0.75rem;
+            text-shadow: 0 0 10px rgba(232, 200, 130, 0.5);
+        }
+
+        .breathe { animation: breathe 5s infinite ease-in-out; }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.85; }
+        }
+
+        .method-frame {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(232, 165, 152, 0.08) 0%, rgba(232, 200, 130, 0.06) 100%);
+            border: 3px double var(--deep-bronze);
+            margin-top: 3rem;
+            box-shadow: inset 0 0 30px rgba(139, 74, 92, 0.06);
+        }
+        .method-frame h3 {
+            color: var(--deep-bronze);
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .method-frame .method-three {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .method-frame .phase {
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-left: 4px solid var(--gold-leaf);
+        }
+        .method-frame .phase h4 {
+            color: var(--deep-bronze);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .method-frame .phase p {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: var(--dark-ink);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; letter-spacing: 2px; }
+            .container { padding: 2rem 1rem; }
+            .card { padding: 2rem; }
+            .nav-pills { flex-direction: column; align-items: stretch; }
+            .station-grid { grid-template-columns: 1fr; }
+            .archetypal-symbol { font-size: 120px; }
+            .symbol-center { font-size: 300px; }
+        }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--shadow-black); border-left: 1px solid var(--deep-bronze); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--deep-bronze), var(--gold-leaf));
+            border: 1px solid var(--deep-bronze);
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-leaf); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="archetypal-symbol symbol-sun">☉</div>
+    <div class="archetypal-symbol symbol-star">✦</div>
+    <div class="archetypal-symbol symbol-center">◈</div>
+
+    <div class="corner-illumination top-left">✤</div>
+    <div class="corner-illumination top-right">❦</div>
+    <div class="corner-illumination bottom-left">✦</div>
+    <div class="corner-illumination bottom-right">✧</div>
+
+    <div class="container">
+        <div class="crisis-banner">
+            <p><strong>Crisis Support:</strong> 988 Suicide &amp; Crisis Lifeline (call or text 988) · Crisis Text Line (text HOME to 741741)</p>
+        </div>
+
+        <div class="header">
+            <h1>Golden Shadow</h1>
+            <p class="subtitle">Reclaiming the Light You Refused</p>
+            <p class="byline">Expressive Arts in the Tradition of Jamie Marich</p>
+        </div>
+
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0)">Opening</button>
+            <button class="nav-pill" onclick="showPage(1)">Understanding</button>
+            <button class="nav-pill" onclick="showPage(2)">Seven Stations</button>
+            <button class="nav-pill" onclick="showPage(3)">Integration</button>
+        </div>
+
+        <!-- Page 0: Opening -->
+        <div class="page active" id="page0">
+            <div class="card">
+                <h2>
+                    <div class="icon">☉</div>
+                    Opening
+                </h2>
+
+                <div class="quote-box breathe">
+                    <p>To own one's own shadow is to reach a holy place, an inner center, not attainable in any other way. To fail this is to miss the purpose of life.</p>
+                    <p class="author">Robert A. Johnson, <em>Owning Your Own Shadow</em></p>
+                </div>
+
+                <div style="padding: 2.5rem; background: linear-gradient(135deg, rgba(44, 95, 79, 0.10) 0%, rgba(44, 95, 79, 0.03) 100%); border: 2px solid var(--forest-green); line-height: 1.9;">
+                    <h3 style="color: var(--forest-green); margin-bottom: 1.5rem; font-family: 'Cinzel', serif; font-size: 1.6rem; letter-spacing: 1px; text-align: center;">Grounding Practice</h3>
+
+                    <p style="color: var(--dark-ink); margin-bottom: 1.25rem; font-size: 1.1rem;">Find a position your body can sustain for the next hour. Feet on the floor, or legs tucked beneath you, or however your body is today.</p>
+
+                    <p style="color: var(--dark-ink); margin-bottom: 1.25rem; font-size: 1.1rem; font-weight: 600;">Three slow breaths. No counting. No performance.</p>
+
+                    <p style="color: var(--dark-ink); margin-bottom: 1.25rem; font-size: 1.1rem;">Notice one thing in the room you had not yet noticed. Notice one place in your body where breath is already moving without your help.</p>
+
+                    <p style="color: var(--dark-ink); margin-bottom: 1.25rem; font-size: 1.1rem;">Today we work with a paradox Robert Johnson named precisely: the part of the shadow hardest to reclaim is not the rage or the appetite. It is the brilliance. The gold. The gift that was sent into hiding because showing it was not safe.</p>
+
+                    <p style="color: var(--dark-ink); margin-bottom: 1.25rem; font-size: 1.1rem; font-weight: 600;">We are not fixing anything. We are noticing what already belongs to you.</p>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(232, 200, 130, 0.12); border-left: 4px solid var(--gold-leaf); border-right: 4px solid var(--gold-leaf);">
+                        <p style="color: var(--dark-ink); font-weight: 600; font-style: italic; font-size: 1.15rem; line-height: 1.8;">
+                            What if the life you have been watching from the other side of the glass was never someone else's? What if the figure you have envied most this year is carrying, on loan, a piece of your own gold?
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pass-callout" style="margin-top: 2rem;">
+                    <strong>You can pass at any point.</strong> No explanation needed. If a station does not fit right now, say "pass" and we move on. Silence in a station is a complete practice. Watching others work is a complete practice. Sitting with the materials and making nothing is a complete practice.
+                </div>
+
+                <div class="pass-callout">
+                    <strong>Confidentiality.</strong> What is made here, stays here. What is spoken here, stays here. The only exception is safety: if something you share suggests you or someone else is in immediate danger, we step out of confidentiality to get help. Nothing you make today needs to be shown, photographed, or kept.
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn btn-golden" onclick="showPage(1)">Begin →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 1: Understanding -->
+        <div class="page" id="page1">
+            <div class="card">
+                <h2>
+                    <div class="icon">◈</div>
+                    Understanding the Golden Shadow
+                </h2>
+
+                <p style="color: var(--dark-ink); margin-bottom: 2.5rem; line-height: 1.8; font-size: 1.15rem;">
+                    The shadow, in Jung's framing, is everything we have refused to carry as ourselves. Most shadow work focuses on the dark: the rage, the greed, the appetite, the capacity for harm. The <em>golden</em> shadow is the counter-current Johnson and Connie Zweig named with care. It contains the gifts we exiled, the authority we gave away, the light we were told would make others uncomfortable.
+                </p>
+
+                <div class="teaching-section">
+                    <h3>☉ What the Golden Shadow Holds</h3>
+                    <p style="color: var(--dark-ink); margin-bottom: 1.5rem; font-size: 1.05rem;">Qualities we refused because refusing them was safer than showing them.</p>
+
+                    <h4>Contents commonly buried:</h4>
+                    <ul>
+                        <li>Brilliance, clarity of thought, the ability to see patterns others miss</li>
+                        <li>Creative power, the gift that was mocked or left unwitnessed</li>
+                        <li>Presence, charisma, the capacity to hold a room</li>
+                        <li>Authority, the voice that knows, the instinct that decides</li>
+                        <li>Sensitivity and depth, read in childhood as "too much"</li>
+                        <li>Joy, exuberance, pleasure without apology</li>
+                        <li>Beauty, the body that takes up space without asking</li>
+                        <li>Sexuality and sensuality as sovereignty, not performance</li>
+                    </ul>
+
+                    <h4>How it went underground:</h4>
+                    <ul>
+                        <li>A parent, sibling, or teacher who needed you smaller</li>
+                        <li>A culture that punishes tall poppies, especially in girls</li>
+                        <li>Watching someone else be punished for what you also had</li>
+                        <li>Humility as virtue folded into self-diminishment as habit</li>
+                        <li>Fear that envy from others would cost you love</li>
+                        <li>Imposter story rehearsed until it sounded like truth</li>
+                        <li>For neurodivergent folks: masking that hid the specific intelligence</li>
+                    </ul>
+                </div>
+
+                <div class="teaching-section rose">
+                    <h3>✦ Why the Gold is Harder to Reclaim Than the Dark</h3>
+                    <p style="color: var(--dark-ink); margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.8;">
+                        Johnson's paradox. Reclaiming the dark shadow costs you the illusion of being only good. Reclaiming the gold costs you something larger: the obligation of a life equal to what you actually are. Diminishment is a practiced safety. Brilliance is accountable.
+                    </p>
+                    <p style="color: var(--dark-ink); margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.8;">
+                        This is why the signs of golden-shadow projection are often quieter than the dark-shadow kind. The client who idolizes a peer while describing her own work as "nothing." The client who cannot name one thing she is good at without a hedge. The client who envies someone and hears it in herself as self-attack rather than information.
+                    </p>
+                    <h4 style="color: var(--deep-bronze);">Three signals that your gold is in projection:</h4>
+                    <ul>
+                        <li>You idolize someone whose qualities, when you look closely, you also possess in seed form</li>
+                        <li>Envy arrives and turns immediately into self-criticism</li>
+                        <li>"I could never" arrives before "I wonder if I could"</li>
+                    </ul>
+                </div>
+
+                <div class="teaching-section">
+                    <h3>☉ Why This Matters in Eating-Disorder Recovery</h3>
+                    <p style="color: var(--dark-ink); margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.8;">
+                        Marion Woodman, writing from a Jungian analytic frame, named the eating disorder as <em>addiction to perfection</em>. The thin ideal, in her reading, is the most concentrated golden-shadow projection a culture has managed to manufacture. The idealized other carries the client's own disowned radiance, authority, and permission to take up space. The eating disorder promises that consuming the projection will return the exile. It cannot. Gold in projection stays in projection until it is reclaimed in the body that was told to disappear.
+                    </p>
+                    <p style="color: var(--dark-ink); margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.8;">
+                        This is also why nutrition and weight restoration without shadow work leaves an emptiness no food corrects. The structural exile of the gold has not been addressed. The woman the illness was trying to counterfeit is already you.
+                    </p>
+                </div>
+
+                <div class="method-frame">
+                    <h3>The Method: Jamie Marich's <em>Process Not Perfection</em></h3>
+                    <p style="color: var(--dark-ink); margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem; text-align: center;">
+                        We work in the tradition of expressive arts therapy, organized by Jamie Marich's trauma-informed framework. Two principles set the terms of the room.
+                    </p>
+
+                    <div class="method-three">
+                        <div class="phase">
+                            <h4>Low Skill, High Sensitivity</h4>
+                            <p>Aesthetic receptivity matters more than technical skill. Non-dominant hand. Three-minute timers. Oil pastels instead of pencils. The media are chosen specifically to resist mastery, because perfectionism is the engine of the illness we are working beside.</p>
+                        </div>
+                        <div class="phase">
+                            <h4>Intermodal Transfer</h4>
+                            <p>A feeling that refuses to speak in words is permitted to move, then draw, then sound, then return to language changed. Moving between modalities interrupts the cognitive loop perfectionism rides on and lets material reach channels the illness has not yet learned to police.</p>
+                        </div>
+                        <div class="phase">
+                            <h4>Process over Product</h4>
+                            <p>What you make today does not need to be shown. It does not need to be kept. The art object is evidence of process, not output. You may destroy it, tuck it away, or take it home. The decision is yours and does not require disclosure.</p>
+                        </div>
+                    </div>
+
+                    <div class="quote-box" style="margin-top: 2rem;">
+                        <p>Perfection is the enemy of presence. Presence is where the healing lives.</p>
+                        <p class="author">In the spirit of Jamie Marich</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn btn-golden" onclick="showPage(2)">Enter the Stations →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Seven Stations -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h2>
+                    <div class="icon">⚘</div>
+                    Seven Creative Stations
+                </h2>
+
+                <p style="color: var(--dark-ink); margin-bottom: 2rem; line-height: 1.8; font-size: 1.1rem;">
+                    Choose the station that calls you first. You do not have to complete all seven. You do not have to move in order. Stay for three minutes or thirty. Return to one station twice if that is what the work asks.
+                </p>
+
+                <div class="info-tip">Click any station to reveal its five prompts</div>
+                <div class="info-tip">Completed stations will be marked with a gold star</div>
+                <div class="info-tip">Station VII is prompt-free, by design</div>
+
+                <div class="progress-container">
+                    <h3>Your Journey Through the Stations</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">0 of 7 Stations Visited</p>
+                </div>
+
+                <div class="station-grid">
+
+                    <!-- Station I -->
+                    <div class="station-card" onclick="toggleStation(1)">
+                        <span class="station-number">Ⅰ</span>
+                        <h3>Visual Arts<span class="checkmark" id="check1" style="display:none;">✦</span></h3>
+                        <p class="tagline">The light you refused to paint.</p>
+                        <div class="station-details" id="station1">
+                            <div class="prompt"><span class="num">1.</span>With your non-dominant hand and three pastels, render the person (real or imagined) you have most envied this year. Three minutes. This is not a portrait. This is a mark on the place where your gold was sent into hiding.</div>
+                            <div class="prompt"><span class="num">2.</span>Draw the gift you buried at eleven, at fifteen, at twenty-two. Whichever age answers first. No words on the page. Shape, color, weight.</div>
+                            <div class="prompt"><span class="num">3.</span>Map your own radiance as a landscape. Where is the sun, what is in shadow, where are the rivers of your undimmed capacity? Use only the hand you do not usually write with.</div>
+                            <div class="prompt"><span class="num">4.</span>Paint the version of you that was told to calm down. Give her color. Give her a body. You are not asked to become her. You are asked to see that she was always here.</div>
+                            <div class="prompt"><span class="num">5.</span>Make the image of your own authority. Not borrowed. Yours. If you do not yet know what it looks like, render the absence. The absence is also information.</div>
+                            <button class="btn btn-secondary" onclick="markComplete(1); event.stopPropagation();">Mark as Visited</button>
+                        </div>
+                    </div>
+
+                    <!-- Station II -->
+                    <div class="station-card" onclick="toggleStation(2)">
+                        <span class="station-number">Ⅱ</span>
+                        <h3>Movement &amp; Embodiment<span class="checkmark" id="check2" style="display:none;">✦</span></h3>
+                        <p class="tagline">The gesture you have never made.</p>
+                        <div class="station-details" id="station2">
+                            <div class="prompt"><span class="num">1.</span>Choose one gesture from a figure you idolize. The way a teacher holds her chalk, the way a performer enters a room. Do it once, in your own body, at whatever scale your body allows today. You do not have to stand.</div>
+                            <div class="prompt"><span class="num">2.</span>Move across the room as the version of you who has already claimed what is hers. Three steps is enough. Speed is not the point.</div>
+                            <div class="prompt"><span class="num">3.</span>Without choreography, let your hands show what they would do if nothing were forbidden them. Two minutes. Eyes closed if that is easier.</div>
+                            <div class="prompt"><span class="num">4.</span>Rehearse the posture of someone about to say something important. Hold it for one breath. Let it dissolve. Repeat until the body begins to recognize itself in the shape.</div>
+                            <div class="prompt"><span class="num">5.</span>Move as something whose presence has never once required apology. A tree. A cat. A tide. Then, if it arrives, move as that quality belonging to you.</div>
+                            <button class="btn btn-secondary" onclick="markComplete(2); event.stopPropagation();">Mark as Visited</button>
+                        </div>
+                    </div>
+
+                    <!-- Station III -->
+                    <div class="station-card" onclick="toggleStation(3)">
+                        <span class="station-number">Ⅲ</span>
+                        <h3>Voice &amp; Sound<span class="checkmark" id="check3" style="display:none;">✦</span></h3>
+                        <p class="tagline">The sound of your own authority.</p>
+                        <div class="station-details" id="station3">
+                            <div class="prompt"><span class="num">1.</span>Make one sound, hum, tone, or word at the volume you were told was "too much." Only once. You do not have to explain it. Notice what happens in the throat after.</div>
+                            <div class="prompt"><span class="num">2.</span>Sing, or speak-sing, a single phrase you have never said aloud about yourself. "I am good at ___." "I know how to ___." The shape the voice makes is the gold.</div>
+                            <div class="prompt"><span class="num">3.</span>Using found objects (a cup, a key, your own hand on your thigh), make the rhythm of the life you are not yet living. Three minutes at most.</div>
+                            <div class="prompt"><span class="num">4.</span>Speak a sentence of praise for yourself, in third person, as if a friend were saying it. Record it, or simply speak it into the room. The self-consciousness is the work, not the failure.</div>
+                            <div class="prompt"><span class="num">5.</span>Let a sound emerge that carries the authority you have refused. Notice where in the body it originates. That is where your gold was stored.</div>
+                            <button class="btn btn-secondary" onclick="markComplete(3); event.stopPropagation();">Mark as Visited</button>
+                        </div>
+                    </div>
+
+                    <!-- Station IV -->
+                    <div class="station-card" onclick="toggleStation(4)">
+                        <span class="station-number">Ⅳ</span>
+                        <h3>Writing &amp; Dialogue<span class="checkmark" id="check4" style="display:none;">✦</span></h3>
+                        <p class="tagline">Letters to the exile.</p>
+                        <div class="station-details" id="station4">
+                            <div class="prompt"><span class="num">1.</span>Write one sentence from your golden shadow to the part of you that has been hiding her. Begin: <em>"What I have been waiting for you to know is —"</em> Stop after three minutes, even mid-sentence.</div>
+                            <div class="prompt"><span class="num">2.</span>Make a list of five people whose lives you have secretly wanted. Next to each, write the one quality that drew you. That list is the map of your own buried inheritance.</div>
+                            <div class="prompt"><span class="num">3.</span>Write the sentence you would write if you were already the woman, person, clinician, artist you are becoming. Present tense. Do not apologize on the page. Do not qualify.</div>
+                            <div class="prompt"><span class="num">4.</span>Dictate a letter to the twelve-year-old version of you. Not to console her, but to report: <em>you are allowed. The thing you suspected you could do, you can.</em> Read it back once, silently, and keep the page.</div>
+                            <div class="prompt"><span class="num">5.</span>Write one refusal. A No you have not yet spoken. Write it to the specific person or force you would say it to. You are not obligated to deliver it. The writing is the delivery.</div>
+                            <button class="btn btn-secondary" onclick="markComplete(4); event.stopPropagation();">Mark as Visited</button>
+                        </div>
+                    </div>
+
+                    <!-- Station V -->
+                    <div class="station-card" onclick="toggleStation(5)">
+                        <span class="station-number">Ⅴ</span>
+                        <h3>Drama &amp; Performance<span class="checkmark" id="check5" style="display:none;">✦</span></h3>
+                        <p class="tagline">Rehearsing the larger life.</p>
+                        <div class="station-details" id="station5">
+                            <div class="prompt"><span class="num">1.</span>Deliver, to the empty chair across from you, one sentence beginning: <em>"I want —"</em> No qualification. No apology. Thirty seconds.</div>
+                            <div class="prompt"><span class="num">2.</span>Stage the scene where you accept a recognition you have believed you do not deserve. Play all parts. The audience is an empty chair. The award is whatever object is near.</div>
+                            <div class="prompt"><span class="num">3.</span>Enter the room as the person you would be if your gifts had been welcomed. Sit down as that person. Notice the small revisions the body offers.</div>
+                            <div class="prompt"><span class="num">4.</span>Improvise a two-line dialogue between the part of you who plays small and the part of you who is already whole. Let the whole part speak first. Let her say the thing you do not yet believe.</div>
+                            <div class="prompt"><span class="num">5.</span>Practice, once, the voice in which you would teach what you actually know. Choose one thing. Name it. Say what is true about it. The rehearsal is the reclamation.</div>
+                            <button class="btn btn-secondary" onclick="markComplete(5); event.stopPropagation();">Mark as Visited</button>
+                        </div>
+                    </div>
+
+                    <!-- Station VI -->
+                    <div class="station-card" onclick="toggleStation(6)">
+                        <span class="station-number">Ⅵ</span>
+                        <h3>Adornment &amp; Altar<span class="checkmark" id="check6" style="display:none;">✦</span></h3>
+                        <p class="tagline">Wearing what would get you seen.</p>
+                        <div class="station-details" id="station6">
+                            <div class="prompt"><span class="num">1.</span>From whatever is in the room (a scarf, a pen, a ring), choose one object and wear it somewhere visible. That is the talisman of today's permission.</div>
+                            <div class="prompt"><span class="num">2.</span>Build a small altar, three objects and no more, to the part of you that was never permitted to take up space. Do not explain the objects. Let them know themselves.</div>
+                            <div class="prompt"><span class="num">3.</span>Arrange on the table before you the five things you would carry into a room where you were allowed to matter. Photograph it with your mind. Disassemble it when you leave.</div>
+                            <div class="prompt"><span class="num">4.</span>Make one mark on your own body, with washable ink, oil, makeup, or a piece of jewelry moved to the wrong finger on purpose. A small adornment that says: <em>I was here, and I was not hidden.</em></div>
+                            <div class="prompt"><span class="num">5.</span>Choose one item of clothing you own but do not wear. Name, silently, what you are afraid of it saying about you. If it fits, put it on, only for the duration of this station.</div>
+                            <button class="btn btn-secondary" onclick="markComplete(6); event.stopPropagation();">Mark as Visited</button>
+                        </div>
+                    </div>
+
+                    <!-- Station VII -->
+                    <div class="station-card" onclick="toggleStation(7)">
+                        <span class="station-number">Ⅶ</span>
+                        <h3>Open Intuitive<span class="checkmark" id="check7" style="display:none;">✦</span></h3>
+                        <p class="tagline">Follow what shines.</p>
+                        <div class="station-details" id="station7">
+                            <div class="meditation-box">
+                                <h3>No Prompts</h3>
+                                <p>Station VII asks one thing of you: notice what in this room, or in yourself, is already emitting light, and go toward it.</p>
+                                <p>If what arises is stillness, stillness is the complete practice. If what arises is a return to an earlier station, return. If what arises is a cup of water and a long look at the window, that also is the practice.</p>
+                                <p>Station VII is not the station after the others. It is the station underneath them.</p>
+                                <p style="font-style: italic; color: var(--forest-green); margin-top: 1.5rem;">You can close your eyes. You can keep them open. You can lie down on the floor if the floor is clean and that is what your body asks. The work is whatever you do when no one is telling you what to do.</p>
+                            </div>
+                            <button class="btn btn-secondary" onclick="markComplete(7); event.stopPropagation();">Mark as Visited</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3.5rem;">
+                    <button class="btn btn-golden" onclick="showPage(3)">Continue to Integration →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Integration -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h2>
+                    <div class="icon">✦</div>
+                    Integration &amp; Reflection
+                </h2>
+
+                <p style="color: var(--dark-ink); margin-bottom: 2.5rem; line-height: 1.8; font-size: 1.1rem;">
+                    Marich's framework names the final arc <em>Manifesting</em>. Not as conclusion. As small, honest return. Answer only what wants answering. The page saves your words locally on your device and never transmits them anywhere.
+                </p>
+
+                <div class="teaching-section" style="margin: 2.5rem 0;">
+                    <h3>☉ What Emerged</h3>
+
+                    <div class="input-group">
+                        <label>Which station surprised you — and what was the surprise?</label>
+                        <textarea id="surprise" placeholder="Not the answer you expected to give. The one that arrived."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Where in your body did you feel the gold today?</label>
+                        <textarea id="body" placeholder="Throat, sternum, hands, jaw. A specific place. Or the absence of a specific place."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Who did you envy this week, and what quality drew you? That quality is on loan.</label>
+                        <textarea id="projection" placeholder="The person and the quality. No commentary required."></textarea>
+                    </div>
+                </div>
+
+                <div class="teaching-section rose" style="margin: 3rem 0;">
+                    <h3>✦ What It Would Cost</h3>
+
+                    <div class="input-group">
+                        <label>If this gold belonged to you, what would become your responsibility that is not your responsibility now?</label>
+                        <textarea id="cost" placeholder="Johnson's paradox. The cost of the gold is what has kept it hidden."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>What fears arrived when you imagined being seen as you actually are?</label>
+                        <textarea id="fears" placeholder="The fear underneath the diminishment. Name it once."></textarea>
+                    </div>
+                </div>
+
+                <div class="method-frame">
+                    <h3>One Small Return</h3>
+
+                    <div class="input-group">
+                        <label>Between now and the next time we meet, one small practice. Specific. Time-bound. Not "work on this." A concrete verb.</label>
+                        <textarea id="action" placeholder="e.g., Wear the thing I never wear, once, for the time it takes to walk to the mailbox."></textarea>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 3rem 0;">
+                    <button class="btn btn-golden" onclick="generateSummary()">Generate Summary</button>
+                    <button class="btn btn-secondary" onclick="clearReflections()">Begin Anew</button>
+                </div>
+
+                <div id="reflectionSummary" class="reflection-summary"></div>
+            </div>
+
+            <!-- Closing Wisdom -->
+            <div class="card">
+                <h2>
+                    <div class="icon">✧</div>
+                    Closing
+                </h2>
+
+                <div class="quote-box">
+                    <p>Tell me, what is it you plan to do with your one wild and precious life?</p>
+                    <p class="author">Mary Oliver, <em>The Summer Day</em></p>
+                </div>
+
+                <div style="padding: 2.5rem; background: linear-gradient(135deg, rgba(44, 95, 79, 0.10) 0%, rgba(44, 95, 79, 0.03) 100%); border: 3px solid var(--forest-green); margin-top: 3rem; box-shadow: inset 0 0 25px rgba(44, 95, 79, 0.08);">
+                    <h3 style="color: var(--forest-green); margin-bottom: 1.5rem; font-family: 'Cinzel', serif; font-size: 1.6rem; letter-spacing: 1px; text-align: center;">Closing Practice</h3>
+
+                    <p style="color: var(--dark-ink); line-height: 1.9; margin-bottom: 1.25rem; font-size: 1.1rem;">Place one hand on your sternum. Feel the warmth there, or the absence of warmth, or whatever is actually there.</p>
+
+                    <p style="color: var(--dark-ink); line-height: 1.9; margin-bottom: 1.25rem; font-weight: 600; font-style: italic; font-size: 1.15rem; text-align: center;">"The gift I was told to hide is mine to reclaim, in my own time, at my own scale."</p>
+
+                    <p style="color: var(--dark-ink); line-height: 1.9; margin-bottom: 1.25rem; font-weight: 600; font-style: italic; font-size: 1.15rem; text-align: center;">"I am not my brilliance. I am not my hiding. I am the one who carries both, and decides."</p>
+
+                    <p style="color: var(--dark-ink); line-height: 1.9; font-size: 1.1rem; text-align: center;">Three slow breaths. Stand when ready. Close the page when ready.</p>
+                </div>
+
+                <div style="padding: 2rem; background: rgba(232, 200, 130, 0.12); border: 2px solid var(--gold-leaf); margin-top: 3rem;">
+                    <p style="color: var(--dark-ink); line-height: 1.8; font-style: italic; font-size: 1.05rem;">
+                        <strong style="font-family: 'Cinzel', serif; color: var(--deep-bronze);">A Note on What Comes Next.</strong> The work does not end at the door. Johnson wrote that reclaiming the gold is a lifetime practice precisely because owning it obligates a life commensurate with it. For today, it is enough to have noticed one place where the gold is stored. Notice, this week, when you project it onto someone else. Notice the envy, and read it as a map rather than a verdict.
+                    </p>
+                </div>
+
+                <div style="padding: 1.5rem; border-top: 2px solid var(--deep-bronze); margin-top: 3rem; text-align: center;">
+                    <p style="color: var(--dark-ink); font-size: 0.9rem; font-family: 'Cinzel', serif; letter-spacing: 1px; margin-bottom: 0.5rem;">Crisis Resources</p>
+                    <p style="color: var(--dark-ink); font-size: 0.95rem;">988 Suicide &amp; Crisis Lifeline: call or text <strong>988</strong> · Crisis Text Line: text <strong>HOME</strong> to <strong>741741</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            pages.forEach((page, i) => page.classList.toggle('active', i === pageIndex));
+            pills.forEach((pill, i) => pill.classList.toggle('active', i === pageIndex));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleStation(stationNum) {
+            const details = document.getElementById('station' + stationNum);
+            details.classList.toggle('show');
+        }
+
+        let completedStations = new Set();
+
+        function markComplete(stationNum) {
+            completedStations.add(stationNum);
+            document.getElementById('check' + stationNum).style.display = 'inline';
+            const card = document.getElementById('station' + stationNum).closest('.station-card');
+            card.classList.add('completed');
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const total = 7;
+            const completed = completedStations.size;
+            const percentage = (completed / total) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = completed + ' of ' + total + ' Stations Visited';
+        }
+
+        function generateSummary() {
+            const surprise = document.getElementById('surprise').value;
+            const body = document.getElementById('body').value;
+            const projection = document.getElementById('projection').value;
+            const cost = document.getElementById('cost').value;
+            const fears = document.getElementById('fears').value;
+            const action = document.getElementById('action').value;
+
+            if (!surprise && !body && !projection && !cost && !fears && !action) {
+                alert('Answer at least one prompt before generating a summary.');
+                return;
+            }
+
+            let html = '<h3 style="color: var(--deep-bronze); margin-bottom: 2rem; text-align: center; font-family: Cinzel, serif; font-size: 2rem; letter-spacing: 2px;">Your Golden Shadow Reflections</h3>';
+
+            if (surprise || body || projection) {
+                html += '<div class="summary-item"><h4>☉ What Emerged</h4>';
+                if (surprise) html += '<p><strong>The surprise:</strong> ' + escapeHtml(surprise) + '</p>';
+                if (body) html += '<p><strong>Where in the body:</strong> ' + escapeHtml(body) + '</p>';
+                if (projection) html += '<p><strong>The projection map:</strong> ' + escapeHtml(projection) + '</p>';
+                html += '</div>';
+            }
+
+            if (cost || fears) {
+                html += '<div class="summary-item"><h4>✦ What It Would Cost</h4>';
+                if (cost) html += '<p><strong>The cost of reclamation:</strong> ' + escapeHtml(cost) + '</p>';
+                if (fears) html += '<p><strong>Fears about being seen:</strong> ' + escapeHtml(fears) + '</p>';
+                html += '</div>';
+            }
+
+            if (action) {
+                html += '<div class="summary-item"><h4>⟡ One Small Return</h4><p>' + escapeHtml(action) + '</p></div>';
+            }
+
+            html += '<div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(44, 95, 79, 0.10) 0%, rgba(232, 200, 130, 0.10) 100%); border: 2px solid var(--gold-leaf); text-align: center;">' +
+                '<p style="color: var(--deep-bronze); font-weight: 700; margin-bottom: 1.25rem; font-family: Cinzel, serif; font-size: 1.2rem; letter-spacing: 1px;">Carry This</p>' +
+                '<p style="color: var(--dark-ink); line-height: 1.8; font-style: italic; font-size: 1.05rem;">The gold was never lost. It was kept. Today you noticed the keeping. That is the beginning of the return.</p>' +
+                '</div>' +
+                '<div style="text-align: center; margin-top: 2.5rem;">' +
+                '<button class="btn btn-golden" onclick="downloadSummary()">Download Your Reflections</button>' +
+                '<button class="btn btn-secondary" onclick="printSummary()">Print</button>' +
+                '</div>';
+
+            const div = document.getElementById('reflectionSummary');
+            div.innerHTML = html;
+            div.classList.add('show');
+            div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function clearReflections() {
+            if (confirm('This will clear all your reflection entries. Are you sure?')) {
+                document.querySelectorAll('textarea').forEach(t => t.value = '');
+                document.getElementById('reflectionSummary').classList.remove('show');
+                localStorage.removeItem('goldenShadowReflections');
+            }
+        }
+
+        function downloadSummary() {
+            const content = document.getElementById('reflectionSummary').innerText;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Golden_Shadow_Reflections.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function printSummary() { window.print(); }
+
+        function saveProgress() {
+            const data = {
+                surprise: document.getElementById('surprise').value,
+                body: document.getElementById('body').value,
+                projection: document.getElementById('projection').value,
+                cost: document.getElementById('cost').value,
+                fears: document.getElementById('fears').value,
+                action: document.getElementById('action').value,
+                completedStations: Array.from(completedStations)
+            };
+            localStorage.setItem('goldenShadowReflections', JSON.stringify(data));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('goldenShadowReflections');
+            if (!saved) return;
+            try {
+                const data = JSON.parse(saved);
+                ['surprise', 'body', 'projection', 'cost', 'fears', 'action'].forEach(k => {
+                    const el = document.getElementById(k);
+                    if (el && data[k]) el.value = data[k];
+                });
+                if (data.completedStations) {
+                    data.completedStations.forEach(num => markComplete(num));
+                }
+            } catch (e) { /* silent */ }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            document.querySelectorAll('textarea').forEach(t => t.addEventListener('input', saveProgress));
+            document.querySelectorAll('.station-card').forEach((card, i) => {
+                card.style.animation = 'manuscript-reveal 0.8s ease ' + (i * 0.1) + 's both';
+            });
+        });
+    </script>
+</body>
+</html>
